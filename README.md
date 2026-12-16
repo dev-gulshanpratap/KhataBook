@@ -1,5 +1,6 @@
 # KhataBook — Digital Ledger & Transaction System
 
+[![CI](https://github.com/dev-gulshanpratap/KhataBook/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-gulshanpratap/KhataBook/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](./LICENSE)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.0-6DB33F?style=flat-square&logo=springboot&logoColor=white)
