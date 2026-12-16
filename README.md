@@ -1,6 +1,24 @@
 # KhataBook — Digital Ledger & Transaction System
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](./LICENSE)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.0-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
+
 A full-stack digital ledger application for managing customer credit/debit accounts, transaction history, and financial summaries. Built with a **Java 17 + Spring Boot 3.2** REST backend and a **React 18 + Vite 5** frontend.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    UI["React 18 + Vite Frontend (Port 5173)"] -->|"/api Proxy"| API["KhataController (Spring Boot 3.2 :8080)"]
+    API --> SVC["KhataService (Business Logic & Balance Calc)"]
+    SVC --> REPO["FileHandler Repository"]
+    REPO --> STORE["khata_data/ (customers.txt, transactions.txt, counters.txt)"]
+```
 
 ---
 
@@ -10,7 +28,7 @@ A full-stack digital ledger application for managing customer credit/debit accou
 - **Credit / Debit Transactions**: Record `CREDIT` and `DEBIT` entries with amounts and descriptions.
 - **Per-Customer Ledger**: Inspect complete transaction timelines and net balances for individual customers.
 - **Financial Summary Dashboard**: Aggregated metrics across customers and transactions via `/api/summary`.
-- **Zero-Database Local Persistence**: Lightweight file-backed storage under `backend/khata_data/` (`customers.txt`, `transactions.txt`, `counters.txt`).
+- **Zero-Database Local Persistence**: Lightweight file-backed storage under `backend/khata_data/`.
 
 ---
 
@@ -24,7 +42,7 @@ A full-stack digital ledger application for managing customer credit/debit accou
 
 ---
 
-## Architecture & API Endpoints
+## API Endpoints
 
 Base URL: `http://localhost:8080/api` (proxied automatically from Vite on `http://localhost:5173/api`)
 
@@ -62,3 +80,9 @@ npm install
 npm run dev
 ```
 The frontend starts on `http://localhost:5173` and proxies `/api` requests to `localhost:8080`.
+
+---
+
+## License
+
+Licensed under the [MIT License](./LICENSE).
