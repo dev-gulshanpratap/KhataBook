@@ -19,7 +19,7 @@ jobs:
           cache-dependency-path: backend/pom.xml
       - name: Compile Spring Boot backend
         working-directory: backend
-        run: mvn -B compile
+        run: mvn -B test
 
   frontend:
     runs-on: ubuntu-latest
