@@ -1,2 +1,18 @@
-node_modules/ 
-target/ 
+# Dependencies & Build Outputs
+node_modules/
+frontend/dist/
+backend/target/
+target/
+*.class
+*.jar
+*.war
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.vscode/
+.idea/
+*.iml
