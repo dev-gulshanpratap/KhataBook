@@ -11,6 +11,12 @@ A full-stack digital ledger application for managing customer credit/debit accou
 
 ---
 
+## UI Preview
+
+![KhataBook Dashboard Preview](./docs/khatabook-preview.png)
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -81,6 +87,16 @@ npm install
 npm run dev
 ```
 The frontend starts on `http://localhost:5173` and proxies `/api` requests to `localhost:8080`.
+
+---
+
+## Running Automated Tests
+
+`ash
+cd backend
+mvn -B test
+`
+Includes isolated @TempDir JUnit 5 service tests (KhataServiceTest) and Spring MockMvc REST controller tests (KhataControllerTest).
 
 ---
 
