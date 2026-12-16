@@ -2,6 +2,8 @@ package com.khatabook.repository;
 
 import com.khatabook.model.Customer;
 import com.khatabook.model.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
@@ -10,14 +12,21 @@ import java.util.*;
 @Repository
 public class FileHandler {
 
-    private static final String DATA_DIR   = "khata_data";
-    private static final String CUST_FILE  = DATA_DIR + "/customers.txt";
-    private static final String TXN_FILE   = DATA_DIR + "/transactions.txt";
-    private static final String CTR_FILE   = DATA_DIR + "/counters.txt";
+    private final String custFile;
+    private final String txnFile;
+    private final String ctrFile;
 
-    // Auto-create data directory on startup
-    static {
-        new File(DATA_DIR).mkdirs();
+    public FileHandler() {
+        this("khata_data");
+    }
+
+    @Autowired
+    public FileHandler(@Value("${khata.data.dir:khata_data}") String dataDir) {
+        String baseDir = (dataDir == null || dataDir.trim().isEmpty()) ? "khata_data" : dataDir.trim();
+        new File(baseDir).mkdirs();
+        this.custFile = baseDir + "/customers.txt";
+        this.txnFile  = baseDir + "/transactions.txt";
+        this.ctrFile  = baseDir + "/counters.txt";
     }
 
     // ══════════════════════════════════════════════
@@ -26,7 +35,7 @@ public class FileHandler {
 
     public List<Customer> loadCustomers() {
         List<Customer> list = new ArrayList<>();
-        File f = new File(CUST_FILE);
+        File f = new File(this.custFile);
         if (!f.exists()) return list;
 
         try (BufferedReader br = new BufferedReader(new FileReader(f))) {
@@ -46,8 +55,8 @@ public class FileHandler {
 
     public void appendCustomer(Customer customer) {
         try (BufferedWriter bw = new BufferedWriter(
-                new FileWriter(CUST_FILE, true))) {
-            File f = new File(CUST_FILE);
+                new FileWriter(this.custFile, true))) {
+            File f = new File(this.custFile);
             if (f.length() == 0) {
                 bw.write("# KhataBook Customers | id,name,phone,address");
                 bw.newLine();
@@ -61,7 +70,7 @@ public class FileHandler {
 
     public void saveCustomers(List<Customer> customers) {
         try (BufferedWriter bw = new BufferedWriter(
-                new FileWriter(CUST_FILE, false))) {
+                new FileWriter(this.custFile, false))) {
             bw.write("# KhataBook Customers | id,name,phone,address");
             bw.newLine();
             for (Customer c : customers) {
@@ -79,7 +88,7 @@ public class FileHandler {
 
     public List<Transaction> loadTransactions() {
         List<Transaction> list = new ArrayList<>();
-        File f = new File(TXN_FILE);
+        File f = new File(this.txnFile);
         if (!f.exists()) return list;
 
         try (BufferedReader br = new BufferedReader(new FileReader(f))) {
@@ -99,8 +108,8 @@ public class FileHandler {
 
     public void appendTransaction(Transaction txn) {
         try (BufferedWriter bw = new BufferedWriter(
-                new FileWriter(TXN_FILE, true))) {
-            File f = new File(TXN_FILE);
+                new FileWriter(this.txnFile, true))) {
+            File f = new File(this.txnFile);
             if (f.length() == 0) {
                 bw.write("# KhataBook Transactions | txnId,custId,type,amount,desc,date");
                 bw.newLine();
@@ -114,7 +123,7 @@ public class FileHandler {
 
     public void saveTransactions(List<Transaction> transactions) {
         try (BufferedWriter bw = new BufferedWriter(
-                new FileWriter(TXN_FILE, false))) {
+                new FileWriter(this.txnFile, false))) {
             bw.write("# KhataBook Transactions | txnId,custId,type,amount,desc,date");
             bw.newLine();
             for (Transaction t : transactions) {
@@ -131,7 +140,7 @@ public class FileHandler {
     // ══════════════════════════════════════════════
 
     public int[] loadCounters() {
-        File f = new File(CTR_FILE);
+        File f = new File(this.ctrFile);
         if (!f.exists()) return new int[]{1, 1};
         try (BufferedReader br = new BufferedReader(new FileReader(f))) {
             int cid = Integer.parseInt(br.readLine().trim());
@@ -143,7 +152,7 @@ public class FileHandler {
     }
 
     public void saveCounters(int custId, int txnId) {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(CTR_FILE))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(this.ctrFile))) {
             bw.write(String.valueOf(custId)); bw.newLine();
             bw.write(String.valueOf(txnId));  bw.newLine();
         } catch (IOException e) {
